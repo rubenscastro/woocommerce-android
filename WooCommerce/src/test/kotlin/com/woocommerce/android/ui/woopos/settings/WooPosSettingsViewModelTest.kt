@@ -381,6 +381,36 @@ class WooPosSettingsViewModelTest {
         }
 
     @Test
+    fun `when showAppPinningGuide called, then the App Pinning guide dialog is shown`() = runTest {
+        // GIVEN
+        whenever(childToParentEventReceiver.events).thenReturn(emptyFlow())
+        val viewModel = createViewModel()
+
+        // WHEN
+        viewModel.showAppPinningGuide()
+        advanceUntilIdle()
+
+        // THEN
+        assertThat(viewModel.state.value.dialogState).isEqualTo(WooPosSettingsDialogState.AppPinningGuideDialog)
+    }
+
+    @Test
+    fun `given the App Pinning guide shown, when hideDialog called, then dialog is hidden`() = runTest {
+        // GIVEN
+        whenever(childToParentEventReceiver.events).thenReturn(emptyFlow())
+        val viewModel = createViewModel()
+        viewModel.showAppPinningGuide()
+        advanceUntilIdle()
+
+        // WHEN
+        viewModel.hideDialog()
+        advanceUntilIdle()
+
+        // THEN
+        assertThat(viewModel.state.value.dialogState).isEqualTo(WooPosSettingsDialogState.Hidden)
+    }
+
+    @Test
     fun `given Security was saved, when Roles is disabled on recreation, then Settings restores its default page`() =
         runTest {
             // GIVEN

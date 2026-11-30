@@ -163,6 +163,9 @@ sealed class WooPosSettingsDialogState : Parcelable {
     data class PinSetupDialog(val role: WooPosLocalRole, val changingPIN: Boolean) : WooPosSettingsDialogState()
 
     @Parcelize
+    data object AppPinningGuideDialog : WooPosSettingsDialogState()
+
+    @Parcelize
     data class SyncErrorDialog(
         val errorMessage: String,
         val isServerPermissionsError: Boolean = false

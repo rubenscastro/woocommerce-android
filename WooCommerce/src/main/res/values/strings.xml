@@ -4194,6 +4194,13 @@
     <string name="woopos_app_pinning_illustration_app_info">App info</string>
     <string name="woopos_app_pinning_illustration_split_screen">Split screen</string>
     <string name="woopos_app_pinning_illustration_pin">Pin</string>
+    <string name="woopos_app_pinning_guide_search_caption">Open Settings and search for “App pinning”.</string>
+    <string name="woopos_app_pinning_guide_turn_on_caption">Open App Pinning and turn it on.</string>
+    <string name="woopos_app_pinning_guide_pin_caption">Open recent apps, tap the Woo icon and choose Pin.</string>
+    <string name="woopos_app_pinning_guide_open_settings">Open Settings</string>
+    <string name="woopos_app_pinning_guide_previous">Previous step</string>
+    <string name="woopos_app_pinning_guide_next">Next step</string>
+    <string name="woopos_app_pinning_guide_step">Step %1$d of %2$d</string>
     <string name="woopos_role_admin">Admin</string>
     <string name="woopos_role_cashier">Cashier</string>
     <string name="woopos_role_active">Current role: %1$s</string>

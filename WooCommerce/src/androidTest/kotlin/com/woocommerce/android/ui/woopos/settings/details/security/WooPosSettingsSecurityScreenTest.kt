@@ -95,6 +95,7 @@ class WooPosSettingsSecurityScreenTest {
                                 onProtectionTurnedOff = {},
                                 onChangePIN = {},
                                 onDeleteCashierPIN = {},
+                                onSetUpAppPinning = {},
                             )
                         }
                     }
@@ -155,6 +156,7 @@ class WooPosSettingsSecurityScreenTest {
                             onProtectionTurnedOff = {},
                             onChangePIN = {},
                             onDeleteCashierPIN = {},
+                            onSetUpAppPinning = {},
                         )
                     }
                 }

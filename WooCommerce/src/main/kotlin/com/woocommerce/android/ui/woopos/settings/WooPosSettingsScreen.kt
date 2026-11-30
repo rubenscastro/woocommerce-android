@@ -47,6 +47,7 @@ import com.woocommerce.android.ui.woopos.settings.details.security.SECURITY_APPR
 import com.woocommerce.android.ui.woopos.settings.details.security.WooPosSettingsSecurityPINSetupDialog
 import com.woocommerce.android.ui.woopos.settings.details.security.WooPosSettingsSecurityPINSetupState
 import com.woocommerce.android.ui.woopos.settings.details.security.WooPosSettingsSecurityPINSetupViewModel
+import com.woocommerce.android.ui.woopos.settings.details.security.apppinning.WooPosAppPinningGuideDialog
 import com.woocommerce.android.ui.woopos.settings.productinfo.WooPosSettingsProductInfoDialog
 import com.woocommerce.android.ui.woopos.settings.productinfo.WooPosSettingsProductInfoDialogState
 import com.woocommerce.android.ui.woopos.util.analytics.WooPosAnalyticsEventConstant.ReceiptPrinterSetupSource
@@ -86,6 +87,7 @@ fun WooPosSettingsScreen(onNavigationEvent: (WooPosNavigationEvent) -> Unit) {
                     onDismissDetail = containerViewModel::dismissDetail,
                     onShowProductInfoDialog = containerViewModel::showProductInfoDialog,
                     onShowPinSetupDialog = containerViewModel::showPinSetupDialog,
+                    onShowAppPinningGuide = containerViewModel::showAppPinningGuide,
                     onShowScanningSetupDialog = containerViewModel::showScanningSetupDialog,
                     onRetrySync = containerViewModel::onRetrySyncFromDialogClicked,
                     onDismissDialog = containerViewModel::hideDialog,
@@ -102,6 +104,7 @@ fun WooPosSettingsScreen(onNavigationEvent: (WooPosNavigationEvent) -> Unit) {
                     onBack = containerViewModel::navigateBack,
                     onShowProductInfoDialog = containerViewModel::showProductInfoDialog,
                     onShowPinSetupDialog = containerViewModel::showPinSetupDialog,
+                    onShowAppPinningGuide = containerViewModel::showAppPinningGuide,
                     onShowScanningSetupDialog = containerViewModel::showScanningSetupDialog,
                     onRetrySync = containerViewModel::onRetrySyncFromDialogClicked,
                     onDismissDialog = containerViewModel::hideDialog,
@@ -123,6 +126,7 @@ private fun WooPosSettingsPhoneContent(
     onDismissDetail: () -> Unit,
     onShowProductInfoDialog: () -> Unit,
     onShowPinSetupDialog: (WooPosLocalRole, Boolean) -> Unit,
+    onShowAppPinningGuide: () -> Unit,
     onShowScanningSetupDialog: () -> Unit,
     onRetrySync: () -> Unit,
     onDismissDialog: () -> Unit,
@@ -169,6 +173,7 @@ private fun WooPosSettingsPhoneContent(
                 onBack = handleDetailBack,
                 onShowProductInfoDialog = onShowProductInfoDialog,
                 onShowPinSetupDialog = onShowPinSetupDialog,
+                onShowAppPinningGuide = onShowAppPinningGuide,
                 onShowScanningSetupDialog = onShowScanningSetupDialog,
                 onNavigationEvent = onNavigationEvent,
                 modifier = Modifier
@@ -196,6 +201,7 @@ private fun WooPosSettingsTabletContent(
     onBack: () -> Unit,
     onShowProductInfoDialog: () -> Unit,
     onShowPinSetupDialog: (WooPosLocalRole, Boolean) -> Unit,
+    onShowAppPinningGuide: () -> Unit,
     onShowScanningSetupDialog: () -> Unit,
     onRetrySync: () -> Unit,
     onDismissDialog: () -> Unit,
@@ -229,6 +235,7 @@ private fun WooPosSettingsTabletContent(
             onBack = onBack,
             onShowProductInfoDialog = onShowProductInfoDialog,
             onShowPinSetupDialog = onShowPinSetupDialog,
+            onShowAppPinningGuide = onShowAppPinningGuide,
             onShowScanningSetupDialog = onShowScanningSetupDialog,
             onNavigationEvent = onNavigationEvent,
             modifier = Modifier
@@ -281,6 +288,11 @@ private fun SettingsDialogs(
                 R.string.continue_button
             }
         ),
+    )
+
+    WooPosAppPinningGuideDialog(
+        isVisible = dialogState is WooPosSettingsDialogState.AppPinningGuideDialog,
+        onDismissRequest = onDismissDialog,
     )
 
     WooPosScanningSetupDialog(

@@ -13,6 +13,7 @@ import com.woocommerce.android.ui.woopos.roles.approval.WooPosApprovalViewModel
 internal fun WooPosSettingsSecurityRoute(
     state: WooPosSettingsSecurityState,
     onShowPINEditor: (WooPosLocalRole, Boolean) -> Unit,
+    onShowAppPinningGuide: () -> Unit,
     viewModel: WooPosSettingsSecurityViewModel = hiltViewModel(),
     approval: WooPosApprovalViewModel = hiltViewModel(key = SECURITY_APPROVAL_VIEW_MODEL_KEY),
     pinEditor: WooPosSettingsSecurityPINSetupViewModel = hiltViewModel(),
@@ -38,6 +39,7 @@ internal fun WooPosSettingsSecurityRoute(
             }
         },
         onDeleteCashierPIN = viewModel::deleteCashierPIN,
+        onSetUpAppPinning = onShowAppPinningGuide,
         onProtectionTurnedOff = {
             approval.requestFreshApproval(WooPosApprovalAction.DisablePINProtection, viewModel::removeProtection)
         },

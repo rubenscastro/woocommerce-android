@@ -135,6 +135,10 @@ class WooPosSettingsViewModel @Inject constructor(
         _state.update { it.copy(dialogState = WooPosSettingsDialogState.PinSetupDialog(role, changingPIN)) }
     }
 
+    fun showAppPinningGuide() {
+        _state.update { it.copy(dialogState = WooPosSettingsDialogState.AppPinningGuideDialog) }
+    }
+
     fun showProductInfoDialog() {
         _state.update { currentState ->
             currentState.copy(dialogState = WooPosSettingsDialogState.ProductsInfoDialog)
